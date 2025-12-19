@@ -14,12 +14,29 @@ Este repositório centraliza todos os trabalhos, projetos e atividades desenvolv
 
 ## 👥 Integrantes da Equipe
 
-| Nome | GitHub |
-|------|--------|
-| **Clayton de Souza Liberato** | - |
-| **Kauã Vasconcelos Couto** | [@evaristo1kaue](https://github.com/evaristo1kaue) |
-| **Kauê Evaristo de Oliveira** | - |
-| **Vinícius Ferreira de Souza** | - |
+<table>
+  <tr>
+    <td align="center">
+      <b>Clayton de Souza Liberato</b><br>
+      <sub>GitHub: <i>@pendente</i></sub>
+    </td>
+    <td align="center">
+      <b>Kauã Vasconcelos Couto</b><br>
+      <sub>GitHub: <i>Kaua-vas</i></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Kauê Evaristo de Oliveira</b><br>
+      <sub>GitHub: <i>evaristo1kaue</i></sub>
+    </td>
+    <td align="center">
+      <b>Vinícius Ferreira de Souza</b><br>
+      <sub>GitHub: <i>@pendente</i></sub>
+    </td>
+  </tr>
+</table>
+
 
 ## 📂 Estrutura do Repositório
 
@@ -42,107 +59,198 @@ O repositório está organizado por disciplinas, cada uma contendo os respectivo
 
 ### 📖 Descrição das Disciplinas
 
-#### IAA003 - Linguagem R
-Fundamentos e aplicações da linguagem R para análise de dados, estatística e visualização.
+<details open>
+<summary><b>📊 IAA003 - Linguagem R</b></summary>
+<br>
 
-**Conteúdo:**
-- Trabalhos em R Markdown (`.Rmd`)
-- Respostas discursivas
-- Análises estatísticas e visualizações
+> Fundamentos e aplicações da linguagem R para análise de dados, estatística e visualização.
 
-#### IAA004 - Estatística Aplicada I
-Conceitos fundamentais de estatística descritiva e inferencial aplicados à análise de dados.
+**📦 Conteúdo:**
+- ✅ Trabalhos em R Markdown (`.Rmd`)
+- ✅ Respostas discursivas
+- ✅ Análises estatísticas e visualizações
 
-**Conteúdo:**
-- Scripts R com análises estatísticas
-- Testes de hipóteses
-- Análise exploratória de dados
+</details>
 
-#### IAA005 - Estatística Aplicada II
-Tópicos avançados em estatística, incluindo testes de hipóteses e análise multivariada.
+<details>
+<summary><b>📈 IAA004 - Estatística Aplicada I</b></summary>
+<br>
 
-**Conteúdo:**
-- R Markdown com análises avançadas
-- Modelagem estatística
-- Inferência estatística
+> Conceitos fundamentais de estatística descritiva e inferencial aplicados à análise de dados.
 
-#### IAA006 - Arquitetura de Dados
-Princípios de modelagem, armazenamento e gestão de dados em diferentes arquiteturas.
+**📦 Conteúdo:**
+- ✅ Scripts R com análises estatísticas
+- ✅ Testes de hipóteses
+- ✅ Análise exploratória de dados
 
-**Conteúdo:**
-- 2 trabalhos práticos em Jupyter Notebook
-- Modelagem de dados
-- Arquiteturas de sistemas de dados
+</details>
 
-#### IAA008 - Aprendizado de Máquina
-Algoritmos e técnicas de Machine Learning para problemas de classificação, regressão e clustering.
+<details>
+<summary><b>📉 IAA005 - Estatística Aplicada II</b></summary>
+<br>
 
-**Conteúdo:**
-- 6 exercícios práticos em Python
-- Implementação de algoritmos de ML
-- Análise e avaliação de modelos
+> Tópicos avançados em estatística, incluindo testes de hipóteses e análise multivariada.
 
-#### IAA009 - Deep Learning
-Redes neurais profundas, CNNs, RNNs, GANs e arquiteturas modernas de aprendizado profundo.
+**📦 Conteúdo:**
+- ✅ R Markdown com análises avançadas
+- ✅ Modelagem estatística
+- ✅ Inferência estatística
 
-**Conteúdo:**
-- **CNN.ipynb**: Redes Neurais Convolucionais
-- **RNN.ipynb**: Redes Neurais Recorrentes
-- **GAN.ipynb**: Redes Adversárias Generativas
-- **Transformers.ipynb**: Arquitetura Transformer
+</details>
 
-#### IAA010 - Big Data
-Processamento e análise de grandes volumes de dados usando tecnologias distribuídas.
+<details>
+<summary><b>🗄️ IAA006 - Arquitetura de Dados</b></summary>
+<br>
 
-**Status:** Em desenvolvimento
+> Princípios de modelagem, armazenamento e gestão de dados em diferentes arquiteturas.
 
-#### IAA011 - Visão Computacional
-Técnicas de processamento e análise de imagens usando IA e Deep Learning.
+**📦 Conteúdo:**
+- ✅ 2 trabalhos práticos em Jupyter Notebook
+- ✅ Modelagem de dados
+- ✅ Arquiteturas de sistemas de dados
 
-**Conteúdo:**
-- Extração de características (LBP e VGG16)
-- Processamento de imagens
-- Classificação e detecção
-- Datasets divididos em treino, validação e teste
+</details>
 
-#### IAA015 - Tópicos em Inteligência Artificial
-Temas emergentes e aplicações práticas de IA em diversos domínios.
+<details>
+<summary><b>🤖 IAA008 - Aprendizado de Máquina</b></summary>
+<br>
 
-**Conteúdo:**
-- **Exercício 1**: Problema do Caixeiro Viajante
-- **Exercício 2**: Análise de texto vetorial
-- Logs de execução e resultados
+> Algoritmos e técnicas de Machine Learning para problemas de classificação, regressão e clustering.
 
-#### IAA016 - Aspectos Filosóficos e Éticos da IA
-Discussões sobre implicações éticas, filosóficas e sociais da Inteligência Artificial.
+**📦 Conteúdo:**
+- ✅ 6 exercícios práticos em Python
+- ✅ Implementação de algoritmos de ML
+- ✅ Análise e avaliação de modelos
 
-**Status:** Em desenvolvimento
+</details>
+
+<details>
+<summary><b>🧠 IAA009 - Deep Learning</b></summary>
+<br>
+
+> Redes neurais profundas, CNNs, RNNs, GANs e arquiteturas modernas de aprendizado profundo.
+
+**📦 Conteúdo:**
+- ✅ **CNN.ipynb** - Redes Neurais Convolucionais
+- ✅ **RNN.ipynb** - Redes Neurais Recorrentes
+- ✅ **GAN.ipynb** - Redes Adversárias Generativas
+- ✅ **Transformers.ipynb** - Arquitetura Transformer
+
+</details>
+
+<details>
+<summary><b>💾 IAA010 - Big Data</b></summary>
+<br>
+
+> Processamento e análise de grandes volumes de dados usando tecnologias distribuídas.
+
+**📦 Conteúdo:**
+- ✅ Trabalhos práticos de Big Data
+- ✅ Processamento distribuído
+- ✅ Análise de grandes volumes de dados
+
+</details>
+
+<details>
+<summary><b>👁️ IAA011 - Visão Computacional</b></summary>
+<br>
+
+> Técnicas de processamento e análise de imagens usando IA e Deep Learning.
+
+**📦 Conteúdo:**
+- ✅ Extração de características (LBP e VGG16)
+- ✅ Processamento de imagens
+- ✅ Classificação e detecção
+- ✅ Datasets divididos em treino, validação e teste
+
+</details>
+
+<details>
+<summary><b>🔬 IAA015 - Tópicos em Inteligência Artificial</b></summary>
+<br>
+
+> Temas emergentes e aplicações práticas de IA em diversos domínios.
+
+**📦 Conteúdo:**
+- ✅ **Exercício 1** - Problema do Caixeiro Viajante
+- ✅ **Exercício 2** - Análise de texto vetorial
+- ✅ Logs de execução e resultados
+
+</details>
+
+<details>
+<summary><b>🧭 IAA016 - Aspectos Filosóficos e Éticos da IA</b></summary>
+<br>
+
+> Discussões sobre implicações éticas, filosóficas e sociais da Inteligência Artificial.
+
+**📦 Conteúdo:**
+- ✅ Trabalho sobre ética e filosofia em IA
+- ✅ Análises e reflexões
+- ✅ Discussões sobre impactos sociais
+
+</details>
 
 ## 🛠️ Tecnologias e Ferramentas
 
-As principais tecnologias utilizadas ao longo do curso incluem:
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### Linguagens
-- **Python** - Principal linguagem para ML, DL e IA
-- **R** - Análise estatística e visualização de dados
+### 💻 Linguagens de Programação
 
-### Frameworks e Bibliotecas
-- **Machine Learning**: Scikit-learn, XGBoost, LightGBM
-- **Deep Learning**: TensorFlow, Keras, PyTorch
-- **Visão Computacional**: OpenCV, PIL, scikit-image
-- **Processamento de Dados**: Pandas, NumPy, SciPy
-- **Visualização**: Matplotlib, Seaborn, ggplot2, Plotly
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" />
 
-### Ferramentas de Desenvolvimento
-- **Jupyter Notebook** - Desenvolvimento interativo
-- **RStudio** - Ambiente para R
-- **VS Code** - Editor de código
-- **Git/GitHub** - Controle de versão
+### 🤖 Machine Learning
 
-### Big Data (em desenvolvimento)
-- Apache Spark
-- Hadoop
-- Databricks
+<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" />
+<img src="https://img.shields.io/badge/XGBoost-EE4C2C?style=for-the-badge" />
+<img src="https://img.shields.io/badge/LightGBM-02569B?style=for-the-badge" />
+
+### 🧠 Deep Learning
+
+<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" />
+<img src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white" />
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
+
+### 👁️ Visão Computacional
+
+<img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
+<img src="https://img.shields.io/badge/PIL-8CAAE6?style=for-the-badge" />
+<img src="https://img.shields.io/badge/scikit--image-5C3EE8?style=for-the-badge" />
+
+</td>
+<td width="50%" valign="top">
+
+### 📊 Análise de Dados
+
+<img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+<img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
+<img src="https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white" />
+
+### 📈 Visualização
+
+<img src="https://img.shields.io/badge/Matplotlib-11557c?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Seaborn-3776AB?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" />
+
+### 🔧 Ferramentas de Desenvolvimento
+
+<img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" />
+<img src="https://img.shields.io/badge/RStudio-75AADB?style=for-the-badge&logo=rstudio&logoColor=white" />
+<img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white" />
+<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
+
+### 💾 Big Data
+
+<img src="https://img.shields.io/badge/Apache_Spark-E25A1C?style=for-the-badge&logo=apache-spark&logoColor=white" />
+<img src="https://img.shields.io/badge/Hadoop-66CCFF?style=for-the-badge&logo=apache-hadoop&logoColor=black" />
+<img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white" />
+
+</td>
+</tr>
+</table>
 
 ## 📝 Como Navegar
 
@@ -191,18 +299,24 @@ Este é um repositório colaborativo da Equipe 15. Todos os membros contribuem a
 
 ## 📊 Progresso do Curso
 
+<div align="center">
+
 | Disciplina | Status |
-|------------|--------|
-| IAA003 - Linguagem R | ✅ Concluída |
-| IAA004 - Estatística Aplicada I | ✅ Concluída |
-| IAA005 - Estatística Aplicada II | ✅ Concluída |
-| IAA006 - Arquitetura de Dados | ✅ Concluída |
-| IAA008 - Aprendizado de Máquina | ✅ Concluída |
-| IAA009 - Deep Learning | ✅ Concluída |
-| IAA010 - Big Data | 🔄 Em Andamento |
-| IAA011 - Visão Computacional | ✅ Concluída |
-| IAA015 - Tópicos em IA | ✅ Concluída |
-| IAA016 - Aspectos Filosóficos e Éticos | 🔄 Em Andamento |
+|------------|:------:|
+| IAA003 - Linguagem R | ✅ |
+| IAA004 - Estatística Aplicada I | ✅ |
+| IAA005 - Estatística Aplicada II | ✅ |
+| IAA006 - Arquitetura de Dados | ✅ |
+| IAA008 - Aprendizado de Máquina | ✅ |
+| IAA009 - Deep Learning | ✅ |
+| IAA010 - Big Data | ✅ |
+| IAA011 - Visão Computacional | ✅ |
+| IAA015 - Tópicos em IA | ✅ |
+| IAA016 - Aspectos Filosóficos e Éticos | ✅ |
+
+**🎓 Todas as disciplinas foram concluídas com sucesso!**
+
+</div>
 
 ## 📧 Contato
 
