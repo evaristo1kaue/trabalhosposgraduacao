@@ -1,0 +1,2 @@
+1.5 - Random Forest é o melhor modelo entre os três, com maior acurácia e kappa, indicando concordância entre as avaliações.
+2.7 - Com base nos resultados, o Random Forest foi o melhor modelo para estimar o volume de árvores. Ele apresentou o menor RMSE e o maior R² entre os modelos testados, indicando maior precisão e capacidade de generalização.

@@ -1,0 +1,61 @@
+Iniciando Algoritmo Genético para TSP
+Número de cidades: 100
+Cidade inicial: 3
+Tamanho da população: 100
+Número de gerações: 1000
+Taxa de mutação: 1.0%
+Taxa de crossover: 90.0%
+============================================================
+
+Geração 0:
+Melhor distância: 4739.89
+
+Geração 100:
+Melhor distância: 2210.89
+Distância média: 2222.84
+
+Geração 200:
+Melhor distância: 2011.35
+Distância média: 2016.78
+
+Geração 300:
+Melhor distância: 1903.47
+Distância média: 1906.15
+
+Geração 400:
+Melhor distância: 1871.52
+Distância média: 1873.74
+
+Geração 500:
+Melhor distância: 1778.16
+Distância média: 1798.92
+
+Geração 600:
+Melhor distância: 1768.96
+Distância média: 1770.49
+
+Geração 700:
+Melhor distância: 1715.82
+Distância média: 1716.03
+
+Geração 800:
+Melhor distância: 1630.17
+Distância média: 1630.92
+
+Geração 900:
+Melhor distância: 1612.50
+Distância média: 1613.61
+
+Geração 1000:
+Melhor distância: 1603.28
+Distância média: 1604.05
+
+============================================================
+RESULTADOS FINAIS:
+Primeira melhor distância (Geração 0): 4739.89
+Melhor distância final (Geração 1000): 1603.28
+Melhoria: 66.17%
+============================================================
+Imagem salva: primeira_solucao.png
+Imagem salva: solucao_final.png
+Gráfico de evolução salvo: evolucao.png

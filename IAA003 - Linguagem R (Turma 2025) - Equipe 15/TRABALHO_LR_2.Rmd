@@ -1,0 +1,164 @@
+```{r}
+
+# FUCOES AUXILIARES
+
+# Função para verificar e instalar os pacotes necessários
+
+install_packages <- function(packages) {
+  missing <- packages[!(packages %in% installed.packages()[, "Package"])]
+  
+  if (length(missing) > 0) {
+    install.packages(missing, dependencies = TRUE)
+    message("Pacotes instalados: ", paste(missing, collapse = ", "))
+  } else {
+    message("Todos os pacotes já estão instalados.")
+  }
+}
+
+# Coeficiente de Determinação (R²)
+
+calc_r2 <- function(y_obs, y_pred) {
+  ss_res <- sum((y_obs - y_pred)^2)
+  ss_tot <- sum((y_obs - mean(y_obs))^2)
+  r2 <- 1 - (ss_res / ss_tot)
+  return(r2)
+}
+
+# Erro Padrão da Estimativa (Syx)
+
+calc_syx <- function(y_obs, y_pred) {
+  n <- length(y_obs)
+  syx <- sqrt(sum((y_obs - y_pred)^2) / (n - 2))
+  return(syx)
+}
+
+# Erro Percentual da Estimativa (Syx%)
+
+calc_syx_perc <- function(y_obs, y_pred) {
+  syx <- calc_syx(y_obs, y_pred)
+  syx_perc <- (syx / mean(y_obs)) * 100
+  return(syx_perc)
+}
+
+# 1. Carregar os Dados do URL
+
+url <- "http://www.razer.net.br/datasets/Volumes.csv"
+dados <- read.csv(url, sep = ";")
+
+# 2. Pré-processamento dos Dados
+
+# Converter colunas para numérico (tratando vírgulas como decimais)
+dados$DAP <- as.numeric(gsub(",", ".", dados$DAP))
+dados$HT <- as.numeric(gsub(",", ".", dados$HT))
+dados$HP <- as.numeric(gsub(",", ".", dados$HP))
+dados$VOL <- as.numeric(gsub(",", ".", dados$VOL))
+
+# Remover a coluna "NR"
+dados$NR <- NULL
+
+# 3. Particionamento dos Dados
+
+set.seed(7)  # Definir a semente para reprodutibilidade
+treino_indices <- createDataPartition(dados$VOL, p = 0.8, list = FALSE)
+treino <- dados[treino_indices, ]
+teste <- dados[-treino_indices, ]
+
+# 4. Configuração do Treinamento do 'caret'
+
+controle <- trainControl(method = "cv", number = 10)  # 10-fold cross-validation
+
+# 5. Treinamento dos Modelos
+
+# 5.1. Random Forest
+modelo_rf <- train(VOL ~ DAP + HT + HP,
+                   data = treino,
+                   method = "rf",
+                   trControl = controle)
+
+# 5.2. SVM (Support Vector Machine)
+modelo_svm <- train(VOL ~ DAP + HT + HP,
+                    data = treino,
+                    method = "svmRadial",
+                    trControl = controle)
+
+# 5.3. Redes Neurais (Revisado!)
+#     'neuralnet' é bom para exemplos simples, mas 'caret' oferece 'nnet' ou 'mlpWeight' (do 'RSNNS') que são mais robustos.
+#     Vamos usar 'nnet' aqui, que é mais integrado com 'caret'.
+#     IMPORTANTE: Redes neurais se beneficiam MUITO de escala de dados.
+
+# Escalar os dados (muito importante para redes neurais)
+# Precisamos fazer isso SEPARADAMENTE para treino e teste para evitar "data leakage"!
+
+treino_escalado <- treino
+teste_escalado <- teste
+
+colunas_para_escalar <- c("DAP", "HT", "HP")
+
+# Escalar treino
+for (col in colunas_para_escalar) {
+  media <- mean(treino[[col]])
+  desvio_padrao <- sd(treino[[col]])
+  treino_escalado[[col]] <- (treino_escalado[[col]] - media) / desvio_padrao
+  teste_escalado[[col]] <- (teste_escalado[[col]] - media) / desvio_padrao  # Usar a MÉDIA e DESVIO do TREINO no TESTE!
+}
+
+modelo_rede_neural <- train(VOL ~ DAP + HT + HP,
+                           data = treino_escalado,  # Usar os dados escalados!
+                           method = "nnet",
+                           trControl = controle,
+                           # Parâmetros importantes para redes neurais
+                           tuneGrid = expand.grid(.size = c(5, 10), .decay = c(0.01, 0.001)), # Testar diferentes tamanhos e decay
+                           # size: Número de neurônios na camada oculta
+                           # decay:  Regularização (weight decay) para evitar overfitting
+                           maxit = 2000,   # Aumentar o número máximo de iterações
+                           linout = TRUE,  # Saída linear para regressão
+                           trace = FALSE   # Suprimir o output de treinamento
+                           )
+
+
+# 5.4. Modelo Alométrico de SPURR
+#     (Definido como uma função para avaliação manual)
+modelo_spurr <- nls(VOL ~ b0 + b1 * DAP * DAP * HT, 
+                    data = treino, 
+                    start = list(b0 = 0.5, b1 = 0.5))
+
+y_pred_spurr <- predict(modelo_spurr, newdata = teste)
+y_obs_spurr <- teste$VOL
+
+# 6. Previsões no Conjunto de Teste
+
+previsoes_rf_teste <- predict(modelo_rf, teste)
+previsoes_svm_teste <- predict(modelo_svm, teste)
+previsoes_rede_neural_teste <- predict(modelo_rede_neural, teste_escalado) # Usar teste_escalado!
+
+# 8. Avaliação dos Modelos
+
+# Precisamos "desescalar" as previsões da rede neural para comparar com os valores reais!
+# (Mas neste caso, como só estamos usando R², MSE, etc., não é estritamente necessário, pois as métricas são invariantes a transformações lineares)
+previsoes_rede_neural_teste_desescalado <- previsoes_rede_neural_teste
+
+# Resultados da avaliação
+resultados <- data.frame(
+  Modelo = c("Random Forest", "SVM", "Rede Neural", "SPURR"),
+  syx = c(
+    calc_syx(teste$VOL, previsoes_rf_teste),
+    calc_syx(teste$VOL, previsoes_svm_teste),
+    calc_syx(teste$VOL, previsoes_rede_neural_teste_desescalado),
+    calc_syx(y_pred_spurr, y_obs_spurr)
+  ),
+  syx_p = c(
+    calc_syx_perc(teste$VOL, previsoes_rf_teste),
+    calc_syx_perc(teste$VOL, previsoes_svm_teste),
+    calc_syx_perc(teste$VOL, previsoes_rede_neural_teste_desescalado),
+    calc_syx_perc(y_pred_spurr, y_obs_spurr)
+  ),
+  r2 = c(
+    calc_r2(teste$VOL, previsoes_rf_teste),
+    calc_r2(teste$VOL, previsoes_svm_teste),
+    calc_r2(teste$VOL, previsoes_rede_neural_teste_desescalado),
+    calc_r2(y_pred_spurr, y_obs_spurr)
+  )
+)
+
+print(resultados)
+```

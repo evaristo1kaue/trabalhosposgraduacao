@@ -1,0 +1,102 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+```{r}
+
+# FUNCOES
+
+# funcao para verificar e instalar os pacotes necessarios
+install_packages <- function(packages) {
+  # Verifica quais pacotes não estão instalados
+  packages_missing <- packages[!(packages %in% installed.packages()[, "Package"])]
+  
+  # Instala apenas os pacotes que faltam
+  if (length(packages_missing) > 0) {
+    install.packages(packages_missing, dependencies = TRUE)
+    message("Os seguintes pacotes foram instalados: ", paste(packages_missing, collapse = ", "))
+  } else {
+    message("Todos os pacotes já estão instalados.")
+  }
+}
+
+get_metrics <- function(cm) {
+  data.frame(
+    Acuracia = cm$overall["Accuracy"],
+    Kappa = cm$overall["Kappa"]
+  )
+}
+
+# PREPARANDO A BASE DE DADOS
+
+# definicao dos pacotes necessarios
+packages <- c("e1071", "randomForest", "caret", "rpart", "class", "mlbench")
+
+# instalacao das funcoes
+install_packages(packages)
+
+# carregando os pacote caret
+lapply(packages, library, character.only = TRUE)
+
+set.seed(7)
+
+ ############ RESPOSTA QUESTÃO 1.1 ############
+
+# carregando os dados de Satellite
+data(Satellite)
+
+# entendendo a estrutura dos dados
+str(Satellite)
+
+# RESPOSTA QUESTÃO 1.2
+# particionando a base de dados para os treinos e testes
+partition <- createDataPartition(Satellite$classes, p = 0.8, list = FALSE)
+
+# dados para treino
+train <- Satellite[partition, ]
+
+# dados para teste
+test <- Satellite[-partition, ]
+
+# TREINAMENTOS
+
+ ############ RESPOSTAS QUESTÃO 1.3  ############
+
+# modelo Random Forest
+rf <- train(classes~., data=train, method="rf")
+predict.rf = predict(rf, test)
+confusion_rf = confusionMatrix(predict.rf, test$classes)
+
+# modelo SVM
+svm <- train(classes~., data=train, method="svmRadial")
+predict.svm = predict(svm, test)
+confusion_svm = confusionMatrix(predict.svm, test$classes)
+
+# modelo RNA
+nnet <- train(classes~., data=train, method="nnet")
+predict.nnet = predict(nnet, test)
+confusion_nnet = confusionMatrix(predict.nnet, test$classes)
+
+# FINALIZACAO
+
+ ############ RESPOSTA 1.4 E 1.5  ############
+
+# dataframe com o resumo das metricas encontradas por modelo treinado
+df_metrics <- rbind(
+  SVM = get_metrics(confusion_svm),
+  NNet = get_metrics(confusion_nnet),
+  RandomForest = get_metrics(confusion_rf)
+)
+
+# visualizacao do resultado
+print(df_metrics)
+
+```
+```{text}
+CONCLUSAO SOBRE O MELHOR MODELO
+
+Random Forest é o melhor modelo entre os três, com maior acurácia e kappa, indicando concordância entre as avaliações.
+
+```
+

@@ -1,0 +1,6 @@
+pandas
+tensorflow
+numpy
+scikit-learn
+opencv-python
+scikit-image

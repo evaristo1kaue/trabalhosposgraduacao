@@ -1,0 +1,293 @@
+#################################################################
+#    TRABALHO DE IAA005 - ESTATÍSTICA APLICADA II               #
+#    Regressões Ridge, Lasso e ElasticNet                       #
+#################################################################
+
+# Instalando os pacotes necessarios
+install.packages("plyr")
+install.packages("readr")
+install.packages("dplyr")
+install.packages("caret")
+install.packages("ggplot2")
+install.packages("repr")
+install.packages("glmnet")
+
+# Carregando os pacotes necessários
+library(plyr)
+library(readr)
+library(dplyr)
+library(caret)
+library(ggplot2)
+library(repr)
+library(glmnet)
+
+#----------------------------------------------------------------
+# ETAPA 1: CARREGAR E PREPARAR OS DADOS
+#----------------------------------------------------------------
+
+# Indicação do caminho padrão
+setwd("C:/Workspace/R")
+
+# Carregando os dados
+load("trabalhosalarios.RData")
+
+# Guardando os dados em um objeto 
+dat <- trabalhosalarios
+
+# Visualizar parte do dataset e sumário estatístico
+glimpse(dat)
+summary(dat)
+
+#----------------------------------------------------------------
+# ETAPA 2: PARTICIONAR E PADRONIZAR OS DADOS
+#----------------------------------------------------------------
+
+# Valor padrão da semente para garantir a reprodutibilidade
+set.seed(302)
+
+# Particionando os dados: 80% treinamento e 20% teste
+index = sample(1:nrow(dat), 0.8 * nrow(dat))
+train = dat[index,]
+test = dat[-index,]
+
+# Checar as dimensões das bases de treinamento e teste
+dim(train)
+dim(test)
+
+# Definir as variáveis para padronização (numéricas contínuas)
+# Excluímos 'lwage' e as variáveis binárias da padronização.
+cols_to_standardize = names(dat)[!names(dat) %in% c('lwage', 'husunion', 'husblck',
+                                                    'hushisp', 'kidge6', 'black',
+                                                    'hispanic', 'union', 'kidlt6')]
+
+# Padronizando as variáveis numéricas na base de treinamento e aplicando a mesma transformação na base de teste
+pre_proc_val <- preProcess(train[, cols_to_standardize], method = c("center", "scale"))
+train[, cols_to_standardize] = predict(pre_proc_val, train[, cols_to_standardize])
+test[, cols_to_standardize] = predict(pre_proc_val, test[, cols_to_standardize])
+
+# Sumário estatístico das variáveis padronizadas de cada dataset
+summary(train)
+summary(test)
+
+#----------------------------------------------------------------
+# ETAPA 3: PREPARAR MATRIZES PARA GLMNET
+#----------------------------------------------------------------
+
+# Definir a variável dependente (y) e as variáveis explicativas (x)
+y_train = train$lwage
+y_test = test$lwage
+
+# Definir as variáveis explicativas para o modelo
+# Todas as variáveis, exceto 'lwage'.
+all_predictor_cols = names(dat)[names(dat) != "lwage"]
+
+# Vamos gerar variáveis dummies 
+dummies <- dummyVars(~ ., data = dat[, all_predictor_cols])
+x_train_dummies = predict(dummies, newdata = train[, all_predictor_cols])
+x_test_dummies = predict(dummies, newdata = test[, all_predictor_cols])
+
+# Converter para matriz
+x_train = as.matrix(x_train_dummies)
+x_test = as.matrix(x_test_dummies)
+
+print(dim(x_train)); print(dim(x_test))
+
+#----------------------------------------------------------------
+# ETAPA 4: TREINAR E AVALIAR OS MODELOS RIDGE, LASSO E ELASTICNET
+#----------------------------------------------------------------
+
+# Função para calcular RMSE e R^2
+eval_results <- function(true, predicted, df) {
+  SSE <- sum((predicted - true)^2)
+  SST <- sum((true - mean(true))^2)
+  R_square <- 1 - SSE / SST
+  RMSE = sqrt(SSE/nrow(df))
+
+  data.frame(
+    RMSE = RMSE,
+    R2 = R_square
+  )
+}
+
+# Definir a sequência de lambdas a serem testados
+lambdas <- 10^seq(2, -3, by = -.1)
+
+# --- Modelo Ridge (alpha = 0) ---
+cat("\n--- Treinando Modelo Ridge ---\n")
+cv_fit_ridge <- cv.glmnet(x_train, y_train, alpha = 0, lambda = lambdas)
+best_lambda_ridge <- cv_fit_ridge$lambda.min
+ridge_reg <- glmnet(x_train, y_train, alpha = 0, lambda = best_lambda_ridge)
+
+# Predição e avaliação nos dados de treinamento
+predictions_train_ridge <- predict(ridge_reg, s = best_lambda_ridge, newx = x_train)
+metrics_train_ridge <- eval_results(y_train, predictions_train_ridge, train)
+
+# Predição e avaliação nos dados de teste
+predictions_test_ridge <- predict(ridge_reg, s = best_lambda_ridge, newx = x_test)
+metrics_test_ridge <- eval_results(y_test, predictions_test_ridge, test)
+
+# --- Modelo Lasso (alpha = 1) ---
+cat("\n--- Treinando Modelo Lasso ---\n")
+cv_fit_lasso <- cv.glmnet(x_train, y_train, alpha = 1, lambda = lambdas)
+best_lambda_lasso <- cv_fit_lasso$lambda.min
+lasso_reg <- glmnet(x_train, y_train, alpha = 1, lambda = best_lambda_lasso)
+
+# Predição e avaliação nos dados de treinamento
+predictions_train_lasso <- predict(lasso_reg, s = best_lambda_lasso, newx = x_train)
+metrics_train_lasso <- eval_results(y_train, predictions_train_lasso, train)
+
+# Predição e avaliação nos dados de teste
+predictions_test_lasso <- predict(lasso_reg, s = best_lambda_lasso, newx = x_test)
+metrics_test_lasso <- eval_results(y_test, predictions_test_lasso, test)
+
+# --- Modelo ElasticNet (alpha = 0.5) ---
+cat("\n--- Treinando Modelo ElasticNet ---\n")
+cv_fit_elastic <- cv.glmnet(x_train, y_train, alpha = 0.5, lambda = lambdas)
+best_lambda_elastic <- cv_fit_elastic$lambda.min
+elastic_reg <- glmnet(x_train, y_train, alpha = 0.5, lambda = best_lambda_elastic)
+
+# Predição e avaliação nos dados de treinamento
+predictions_train_elastic <- predict(elastic_reg, s = best_lambda_elastic, newx = x_train)
+metrics_train_elastic <- eval_results(y_train, predictions_train_elastic, train)
+
+# Predição e avaliação nos dados de teste
+predictions_test_elastic <- predict(elastic_reg, s = best_lambda_elastic, newx = x_test)
+metrics_test_elastic <- eval_results(y_test, predictions_test_elastic, test)
+
+#----------------------------------------------------------------
+# ETAPA 5: COMPARAR OS MODELOS E CONCLUIR
+#----------------------------------------------------------------
+
+# Criar uma tabela com as estatísticas de TESTE (mais relevantes para desempenho real)
+estatisticas_teste <- data.frame(
+  Modelo = c("Ridge", "Lasso", "ElasticNet"),
+  RMSE = c(metrics_test_ridge$RMSE, metrics_test_lasso$RMSE, metrics_test_elastic$RMSE),
+  R2 = c(metrics_test_ridge$R2, metrics_test_lasso$R2, metrics_test_elastic$R2)
+)
+
+print("\n--- Tabela de Estatísticas dos Modelos (Base de Teste) ---")
+print(estatisticas_teste)
+
+# Encontrar o modelo
+best_model_row <- estatisticas_teste[which.min(estatisticas_teste$RMSE),]
+best_model_name <- best_model_row$Modelo
+best_model_rmse <- best_model_row$RMSE
+best_model_r2 <- best_model_row$R2
+
+cat(sprintf("\nConclusão: O melhor modelo é o %s, que apresentou o menor RMSE (%.7f) e o maior R² (%.7f) na base de teste.\n",
+            best_model_name, best_model_rmse, best_model_r2))
+
+# Selecionar o melhor modelo para predição (com base na conclusão)
+if (best_model_name == "Ridge") {
+  best_cv_fit <- cv_fit_ridge
+  best_model_reg <- ridge_reg
+  selected_rmse <- metrics_test_ridge$RMSE
+} else if (best_model_name == "Lasso") {
+  best_cv_fit <- cv_fit_lasso
+  best_model_reg <- lasso_reg
+  selected_rmse <- metrics_test_lasso$RMSE
+} else { # ElasticNet
+  best_cv_fit <- cv_fit_elastic
+  best_model_reg <- elastic_reg
+  selected_rmse <- metrics_test_elastic$RMSE
+}
+
+#----------------------------------------------------------------
+# ETAPA 6: PREDIÇÃO COM O MELHOR MODELO E INTERVALO DE CONFIANÇA
+#----------------------------------------------------------------
+
+# Definir os novos valores para a predição, conforme o enunciado do trabalho
+
+# husearns = 600 (US$ renda do marido por semana)
+new_husearns = (600 - pre_proc_val[["mean"]][["husearns"]]) / pre_proc_val[["std"]][["husearns"]]
+# husage = 40 (anos - idade do marido)
+new_husage = (40 - pre_proc_val[["mean"]][["husage"]]) / pre_proc_val[["std"]][["husage"]]
+# huseduc = 13 (anos de estudo do marido)
+new_huseduc = (13 - pre_proc_val[["mean"]][["huseduc"]]) / pre_proc_val[["std"]][["huseduc"]]
+# hushrs = 40 (horas semanais de trabalho do marido)
+new_hushrs = (40 - pre_proc_val[["mean"]][["hushrs"]]) / pre_proc_val[["std"]][["hushrs"]]
+# age = 38 (anos idade da esposa)
+new_age = (38 - pre_proc_val[["mean"]][["age"]]) / pre_proc_val[["std"]][["age"]]
+# educ = 13 (anos de estudo da esposa)
+new_educ = (13 - pre_proc_val[["mean"]][["educ"]]) / pre_proc_val[["std"]][["educ"]]
+# exper = 18 (anos de experiência de trabalho da esposa)
+new_exper = (18 - pre_proc_val[["mean"]][["exper"]]) / pre_proc_val[["std"]][["exper"]]
+
+# earns: Não especificado na tabela de valores do enunciado, mas se é uma variável explicativa,
+# precisa de um valor. Usarei o valor 300
+if ("earns" %in% names(pre_proc_val[["mean"]])) {
+  new_earns = (300 - pre_proc_val[["mean"]][["earns"]]) / pre_proc_val[["std"]][["earns"]]
+} else {
+  new_earns = 0 # Ou outro valor padrão/significativo se 'earns' não for padronizada ou contínua
+}
+
+
+# Variáveis binárias:
+# husunion = 0 (marido não possui união estável)
+new_husunion = 0
+# husblck = 1 (o marido é preto)
+new_husblck = 1
+# hushisp = 0 (o marido não é hispânico)
+new_hushisp = 0
+# kidge6 = 1 (possui filhos maiores de 6 anos)
+new_kidge6 = 1
+# black = 0 (a esposa não é preta)
+new_black = 0
+# hispanic = 1 (a esposa é hispânica)
+new_hispanic = 1
+# union = 0 (esposa não possui união estável)
+new_union = 0
+# kidlt6 = 1 (possui filhos menores de 6 anos)
+new_kidlt6 = 1
+
+
+# Dataframe com os novos valores, na mesma ordem das colunas de x_train
+novos_dados_pred <- data.frame(
+  husage = new_husage,
+  husunion = new_husunion,
+  husearns = new_husearns,
+  huseduc = new_huseduc,
+  husblck = new_husblck,
+  hushisp = new_hushisp,
+  hushrs = new_hushrs,
+  kidge6 = new_kidge6,
+  earns = new_earns,
+  age = new_age,
+  black = new_black,
+  educ = new_educ,
+  hispanic = new_hispanic,
+  union = new_union,
+  exper = new_exper,
+  kidlt6 = new_kidlt6
+)
+
+newx_matrix <- as.matrix(novos_dados_pred[, colnames(x_train)])
+
+# Fazer a predição com o melhor modelo
+predicao_log <- predict(best_model_reg, newx = newx_matrix, s = best_cv_fit$lambda.min)
+
+# Calcular intervalo de confiança (95%)
+# Para uma estimativa simples do intervalo de predição, usamos o RMSE do modelo.
+erro_padrao_pred <- selected_rmse
+
+# qnorm(0.025) é -1.96, e qnorm(0.975) é 1.96 para um IC de 95%
+limite_inferior_log <- predicao_log - qnorm(0.975) * erro_padrao_pred
+limite_superior_log <- predicao_log + qnorm(0.975) * erro_padrao_pred
+
+# Aplicar o antilog (exponencial) para obter o resultado final em dólares
+predicao_salario <- exp(predicao_log)
+limite_inferior_salario <- exp(limite_inferior_log)
+limite_superior_salario <- exp(limite_superior_log)
+
+#----------------------------------------------------------------
+# ETAPA 7: EXIBIR RESULTADO FINAL DA PREDIÇÃO
+#----------------------------------------------------------------
+
+cat("\n--- Resultado da Predição (Salário-Hora da Esposa) ---\n") # [cite: 4]
+cat(sprintf("Predição (log): %.4f\n", predicao_log))
+cat(sprintf("Predição (US$): US$ %.2f\n", predicao_salario)) # [cite: 4]
+cat(sprintf("Intervalo de Confiança (95%%) (log): entre %.4f e %.4f\n",
+            limite_inferior_log, limite_superior_log))
+cat(sprintf("Intervalo de Confiança (95%%) (US$): entre US$ %.2f e US$ %.2f\n",
+            limite_inferior_salario, limite_superior_salario)) # [cite: 4]
+            
